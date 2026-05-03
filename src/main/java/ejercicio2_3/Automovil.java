@@ -2,12 +2,6 @@ package ejercicio2_3;
 
 import java.util.Scanner;
 
-/**
- * Esta clase define objetos de tipo Automóvil con una marca, modelo,
- * motor, tipo de combustible, tipo de automóvil, número de puertas,
- * cantidad de asientos, velocidad máxima, color y velocidad actual.
- * @version 1.2/2020
- */
 public class Automovil {
 
     String marca;
@@ -29,9 +23,6 @@ public class Automovil {
 
     int velocidadActual = 0;
 
-    /**
-     * Constructor de la clase Automovil
-     */
     Automovil(String marca, int modelo, int motor, tipoCom tipoCombustible,
               tipoA tipoAutomovil, int numeroPuertas, int cantidadAsientos,
               int velocidadMaxima, tipoColor color) {
@@ -68,9 +59,6 @@ public class Automovil {
     void setColor(tipoColor color) { this.color = color; }
     void setVelocidadActual(int velocidadActual) { this.velocidadActual = velocidadActual; }
 
-    /**
-     * Incrementa la velocidad; no puede superar la velocidad máxima
-     */
     void acelerar(int incremento) {
         if (velocidadActual + incremento <= velocidadMaxima) {
             velocidadActual = velocidadActual + incremento;
@@ -79,9 +67,6 @@ public class Automovil {
         }
     }
 
-    /**
-     * Decrementa la velocidad; no puede bajar de cero
-     */
     void desacelerar(int decremento) {
         if ((velocidadActual - decremento) > 0) {
             velocidadActual = velocidadActual - decremento;
@@ -90,25 +75,14 @@ public class Automovil {
         }
     }
 
-    /**
-     * Coloca la velocidad actual en cero
-     */
     void frenar() {
         velocidadActual = 0;
     }
 
-    /**
-     * Calcula el tiempo estimado de llegada según la distancia
-     * @param distancia Distancia a recorrer en kilómetros
-     * @return Tiempo estimado en horas
-     */
     double calcularTiempoLlegada(int distancia) {
         return (double) distancia / velocidadActual;
     }
 
-    /**
-     * Imprime en pantalla los valores de los atributos del automóvil
-     */
     void imprimir() {
         System.out.println("Marca = " + marca);
         System.out.println("Modelo = " + modelo);
@@ -122,7 +96,7 @@ public class Automovil {
     }
 
     private static tipoCom leerTipoCombustible(Scanner scanner) {
-        System.out.println("Tipo de combustible (1=GASOLINA, 2=BIOETANOL, 3=DIESEL, 4=BIODIESEL, 5=GAS_NATURAL): ");
+        System.out.print("Tipo de combustible (1=GASOLINA, 2=BIOETANOL, 3=DIESEL, 4=BIODIESEL, 5=GAS_NATURAL): ");
         int op = scanner.nextInt(); scanner.nextLine();
         return switch (op) {
             case 1 -> tipoCom.GASOLINA;
@@ -134,7 +108,7 @@ public class Automovil {
     }
 
     private static tipoA leerTipoAutomovil(Scanner scanner) {
-        System.out.println("Tipo de automóvil (1=CIUDAD, 2=SUBCOMPACTO, 3=COMPACTO, 4=FAMILIAR, 5=EJECUTIVO, 6=SUV): ");
+        System.out.print("Tipo de automóvil (1=CIUDAD, 2=SUBCOMPACTO, 3=COMPACTO, 4=FAMILIAR, 5=EJECUTIVO, 6=SUV): ");
         int op = scanner.nextInt(); scanner.nextLine();
         return switch (op) {
             case 1 -> tipoA.CIUDAD;
@@ -147,7 +121,7 @@ public class Automovil {
     }
 
     private static tipoColor leerColor(Scanner scanner) {
-        System.out.println("Color (1=BLANCO, 2=NEGRO, 3=ROJO, 4=NARANJA, 5=AMARILLO, 6=VERDE, 7=AZUL, 8=VIOLETA): ");
+        System.out.print("Color (1=BLANCO, 2=NEGRO, 3=ROJO, 4=NARANJA, 5=AMARILLO, 6=VERDE, 7=AZUL, 8=VIOLETA): ");
         int op = scanner.nextInt(); scanner.nextLine();
         return switch (op) {
             case 1 -> tipoColor.BLANCO;
@@ -161,9 +135,6 @@ public class Automovil {
         };
     }
 
-    /**
-     * Método main que solicita datos por teclado y simula cambios de velocidad
-     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

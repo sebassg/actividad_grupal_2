@@ -2,11 +2,6 @@ package ejercicio2_1;
 
 import java.util.Scanner;
 
-/**
- * Esta clase define objetos de tipo Persona con un nombre, apellidos,
- * número de documento de identidad y año de nacimiento.
- * @version 1.2/2020
- */
 public class Persona {
 
     String nombre;
@@ -14,13 +9,6 @@ public class Persona {
     String numeroDocumentoIdentidad;
     int añoNacimiento;
 
-    /**
-     * Constructor de la clase Persona
-     * @param nombre Parámetro que define el nombre de la persona
-     * @param apellidos Parámetro que define los apellidos de la persona
-     * @param numeroDocumentoIdentidad Parámetro que define el número del documento de identidad
-     * @param añoNacimiento Parámetro que define el año de nacimiento de la persona
-     */
     Persona(String nombre, String apellidos, String numeroDocumentoIdentidad, int añoNacimiento) {
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -28,9 +16,6 @@ public class Persona {
         this.añoNacimiento = añoNacimiento;
     }
 
-    /**
-     * Método que imprime en pantalla los datos de una persona
-     */
     void imprimir() {
         System.out.println("Nombre = " + nombre);
         System.out.println("Apellidos = " + apellidos);
@@ -39,9 +24,6 @@ public class Persona {
         System.out.println();
     }
 
-    /**
-     * Método main que solicita datos por teclado, crea dos personas e imprime sus datos
-     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 

@@ -2,19 +2,13 @@ package ejercicio2_2;
 
 import java.util.Scanner;
 
-/**
- * Esta clase define objetos de tipo Planeta con un nombre, cantidad de
- * satélites, masa, volumen, diámetro, distancia al sol, tipo de planeta y si es
- * observable o no.
- * @version 1.2/2020
- */
 public class Planeta {
 
     String nombre = null;
-    int cantidadSatélites = 0;
+    int cantidadSatelites = 0;
     double masa = 0;
     double volumen = 0;
-    int diámetro = 0;
+    int diametro = 0;
     int distanciaSol = 0;
 
     enum tipoPlaneta { GASEOSO, TERRESTRE, ENANO }
@@ -22,51 +16,36 @@ public class Planeta {
     tipoPlaneta tipo;
     boolean esObservable = false;
 
-    /**
-     * Constructor de la clase Planeta
-     */
-    Planeta(String nombre, int cantidadSatélites, double masa, double volumen,
-            int diámetro, int distanciaSol, tipoPlaneta tipo, boolean esObservable) {
+    Planeta(String nombre, int cantidadSatelites, double masa, double volumen,
+            int diametro, int distanciaSol, tipoPlaneta tipo, boolean esObservable) {
         this.nombre = nombre;
-        this.cantidadSatélites = cantidadSatélites;
+        this.cantidadSatelites = cantidadSatelites;
         this.masa = masa;
         this.volumen = volumen;
-        this.diámetro = diámetro;
+        this.diametro = diametro;
         this.distanciaSol = distanciaSol;
         this.tipo = tipo;
         this.esObservable = esObservable;
     }
 
-    /**
-     * Método que imprime en pantalla los datos de un planeta
-     */
     void imprimir() {
         System.out.println("Nombre del planeta = " + nombre);
-        System.out.println("Cantidad de satélites = " + cantidadSatélites);
+        System.out.println("Cantidad de satélites = " + cantidadSatelites);
         System.out.println("Masa del planeta = " + masa);
         System.out.println("Volumen del planeta = " + volumen);
-        System.out.println("Diámetro del planeta = " + diámetro);
+        System.out.println("Diámetro del planeta = " + diametro);
         System.out.println("Distancia al sol = " + distanciaSol);
         System.out.println("Tipo de planeta = " + tipo);
         System.out.println("Es observable = " + esObservable);
     }
 
-    /**
-     * Método que calcula y devuelve la densidad de un planeta
-     * @return La densidad calculada del planeta
-     */
     double calcularDensidad() {
         return masa / volumen;
     }
 
-    /**
-     * Método que determina y devuelve si un planeta es exterior o no
-     * Un planeta exterior está situado más allá del cinturón de asteroides (3.4 UA)
-     * @return Valor booleano que indica si el planeta es exterior o no
-     */
     boolean esPlanetaExterior() {
-        float límite = (float) (149597870 * 3.4);
-        if (distanciaSol > límite) {
+        float limite = (float) (149597870 * 3.4);
+        if (distanciaSol > limite) {
             return true;
         } else {
             return false;
@@ -74,7 +53,7 @@ public class Planeta {
     }
 
     private static tipoPlaneta leerTipoPlaneta(Scanner scanner) {
-        System.out.println("Tipo de planeta (1=GASEOSO, 2=TERRESTRE, 3=ENANO): ");
+        System.out.print("Tipo de planeta (1=GASEOSO, 2=TERRESTRE, 3=ENANO): ");
         int opcion = scanner.nextInt();
         scanner.nextLine();
         return switch (opcion) {
@@ -84,9 +63,6 @@ public class Planeta {
         };
     }
 
-    /**
-     * Método main que solicita datos por teclado, crea dos planetas e imprime sus datos
-     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
